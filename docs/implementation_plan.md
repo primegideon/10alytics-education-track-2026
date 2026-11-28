@@ -1,6 +1,7 @@
 # Track 3 (Education): Project Implementation Plan
 
 ## Goal
+
 Build a data analytics solution for the **10Alytics Global Hackathon 2026 (Track 3: Education)** using **Power BI** and **Python**.
 
 The project connects **school dropouts, gender enrollment gaps, and Learning-Adjusted Years of Schooling (LAYS)** to **UN SDG 12 (Responsible Consumption and Production)**. It shows where education budgets and physical learning materials (textbooks, hardware, infrastructure) are underutilized, and where retention support and reusable learning materials can create the highest impact.
@@ -8,6 +9,7 @@ The project connects **school dropouts, gender enrollment gaps, and Learning-Adj
 ---
 
 ## Datasets Used
+
 All datasets live in the shared Google Drive folder and GitHub repository (`data/official/` and `data/raw/`):
 
 1. **Official Education Track Datasets** (`official/`):
@@ -42,6 +44,7 @@ All datasets live in the shared Google Drive folder and GitHub repository (`data
 ## Proposed Work
 
 ### 1. Data Preparation (`src/build_master_dataset.py`)
+
 - Standardize country codes (`iso3`) and clean region text.
 - Output `data/processed/dim_country.csv` (one row per country with region and income group).
 - Output `data/processed/fact_edu_yearly.csv` (country-by-year panel for trend charts).
@@ -53,16 +56,20 @@ All datasets live in the shared Google Drive folder and GitHub repository (`data
   - `est_spend_per_sec_student_usd` (spending per secondary student in USD)
 
 ### 2. Analysis Notebook (`notebooks/01_eda_and_insights.ipynb`)
+
 - Summarize key findings for Sub-Saharan Africa, South Asia, and global income groups.
 - Compare education spending against LAYS and secondary retention to identify high-waste vs. high-efficiency countries.
 
 ### 3. Power BI Dashboard (`powerbi/education_waste_dashboard.pbix`)
+
 Three focused pages:
+
 1. **Global and Regional Overview:** Out-of-school headcounts, LAYS, and primary-to-secondary drop-off by region and income group.
 2. **Gender and Retention Gaps:** Male vs. female enrollment and out-of-school gaps across primary and secondary levels.
 3. **Spending and SDG 12 Resource Efficiency:** Education spending vs. LAYS and retention, highlighting priority countries for reusable materials and sustainability curricula.
 
 ### 4. Submission Package
+
 - `README.md`: Project overview, data sources, setup steps, and limitations.
 - `docs/impact_assessment.md`: Summary of estimated budget and material waste reduction opportunities.
 - `docs/pitch_outline.md`: Slide-by-slide deck outline and demo video checklist (strictly under 10 MB).
@@ -72,11 +79,13 @@ Three focused pages:
 ## Verification Plan
 
 ### Automated Checks
+
 - Run `python src/build_master_dataset.py` and confirm zero errors.
 - Verify no duplicate country rows in `dim_country.csv` or `fact_edu_latest.csv`, and no duplicate `(iso3, year)` rows in `fact_edu_yearly.csv`.
 - Verify all 4 official CSVs are joined cleanly without broken country codes.
 
 ### Manual Checks
+
 - Load the processed CSVs into Power BI Desktop and confirm relationships filter cleanly without double-counting.
 - Check that every chart has clear titles, data-source notes, and matching numbers against the analysis notebook.
 - Confirm the final demo video file size is under 10 MB.
