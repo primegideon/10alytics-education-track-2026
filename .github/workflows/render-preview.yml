@@ -1,8 +1,9 @@
 # .github/workflows/render-preview.yml
 #
 # Deploys a Render preview service for every pull request and posts the
-# preview URL as a PR comment. The preview service is deleted automatically
-# when the pull request is closed or merged.
+# preview URL as a PR comment. The preview service is deleted only when
+# the pull request is closed without merging (abandoned). Merged PRs keep
+# their preview service running.
 #
 # Required repository secrets:
 #   RENDER_API_KEY  — Render API key (Dashboard > Account Settings > API Keys)
@@ -19,6 +20,9 @@ jobs:
     name: Deploy preview to Render
     runs-on: ubuntu-latest
     if: github.event.action != 'closed'
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Checkout
@@ -31,29 +35,34 @@ jobs:
           RENDER_OWNER_ID: ${{ secrets.RENDER_OWNER_ID }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BRANCH: ${{ github.head_ref }}
-          REPO: ${{ github.event.pull_request.head.repo.clone_url }}
         run: |
           SERVICE_NAME="eduwaste-pr-${PR_NUMBER}"
 
-          # Check whether a preview service already exists for this PR
+          # Render web services are always reachable at this deterministic URL
+          # once deployed. The API does not populate serviceDetails.url for web
+          # services (that field is only set for static sites), so we derive the
+          # URL from the service name instead of reading it from the API.
+          SERVICE_URL="https://${SERVICE_NAME}.onrender.com"
+
+          # Check whether a preview service already exists for this PR.
+          # The list endpoint returns an array of {service, cursor} objects.
           EXISTING=$(curl -s \
             -H "Authorization: Bearer ${RENDER_API_KEY}" \
             "https://api.render.com/v1/services?name=${SERVICE_NAME}&limit=1" \
             | jq -r '.[0].service.id // empty')
 
           if [ -n "$EXISTING" ]; then
-            # Trigger a new deploy on the existing preview service
+            # Trigger a new deploy on the existing service.
             curl -s -X POST \
               -H "Authorization: Bearer ${RENDER_API_KEY}" \
               -H "Content-Type: application/json" \
               "https://api.render.com/v1/services/${EXISTING}/deploys" \
               -d '{"clearCache":"do_not_clear"}' > /dev/null
-            SERVICE_URL=$(curl -s \
-              -H "Authorization: Bearer ${RENDER_API_KEY}" \
-              "https://api.render.com/v1/services/${EXISTING}" \
-              | jq -r '.service.serviceDetails.url')
+            echo "Triggered redeploy on existing service: ${EXISTING}"
           else
-            # Create a new preview service for this PR
+            # Create a new preview service for this PR.
+            # Render API v1: build/start commands live directly under
+            # serviceDetails, not inside envSpecificDetails.
             RESPONSE=$(curl -s -X POST \
               -H "Authorization: Bearer ${RENDER_API_KEY}" \
               -H "Content-Type: application/json" \
@@ -64,34 +73,47 @@ jobs:
                 \"ownerId\": \"${RENDER_OWNER_ID}\",
                 \"repo\": \"https://github.com/${{ github.repository }}\",
                 \"branch\": \"${BRANCH}\",
-                \"autoDeployTrigger\": \"commit\",
+                \"autoDeploy\": \"yes\",
                 \"serviceDetails\": {
                   \"runtime\": \"python\",
                   \"plan\": \"free\",
                   \"region\": \"oregon\",
-                  \"envSpecificDetails\": {
-                    \"buildCommand\": \"pip install -r requirements.txt\",
-                    \"startCommand\": \"gunicorn app.app:server\"
-                  }
+                  \"buildCommand\": \"pip install -r requirements.txt\",
+                  \"startCommand\": \"gunicorn app.app:server\"
                 }
               }")
-            SERVICE_URL=$(echo "$RESPONSE" | jq -r '.service.serviceDetails.url')
+
+            NEW_ID=$(echo "$RESPONSE" | jq -r '.service.id // empty')
+            if [ -z "$NEW_ID" ]; then
+              echo "Service creation failed. API response:"
+              echo "$RESPONSE"
+              exit 1
+            fi
+            echo "Created new preview service: ${NEW_ID}"
           fi
 
-          echo "url=https://${SERVICE_URL}" >> "$GITHUB_OUTPUT"
+          echo "url=${SERVICE_URL}" >> "$GITHUB_OUTPUT"
 
       - name: Post preview URL as PR comment
         uses: actions/github-script@v7
+        env:
+          BRANCH: ${{ github.head_ref }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
         with:
           script: |
             const url = '${{ steps.render.outputs.url }}';
             const body = [
-              '### Render Preview',
+              '### 🔍 Render Preview',
               '',
-              `**Preview URL:** ${url}`,
+              '| | |',
+              '| :--- | :--- |',
+              `| **Preview URL** | [${url}](${url}) |`,
+              `| **Branch** | \`${process.env.BRANCH}\` |`,
+              `| **Commit** | \`${process.env.COMMIT_SHA.slice(0, 7)}\` |`,
+              `| **Status** | 🔄 Building — allow 2–3 min for the initial deploy |`,
               '',
-              'The preview service deploys the head commit of this branch. ' +
-              'Allow 2-3 minutes for the initial build to complete.',
+              '> Visit the URL above once the build completes. ' +
+              'This comment updates automatically on every push to this branch.',
             ].join('\n');
 
             const { data: comments } = await github.rest.issues.listComments({
@@ -102,7 +124,7 @@ jobs:
 
             const existing = comments.find(c =>
               c.user.login === 'github-actions[bot]' &&
-              c.body.startsWith('### Render Preview')
+              c.body.includes('Render Preview')
             );
 
             if (existing) {
@@ -122,9 +144,11 @@ jobs:
             }
 
   teardown-preview:
-    name: Delete Render preview service on PR close
+    name: Delete Render preview service on PR close (unmerged only)
     runs-on: ubuntu-latest
-    if: github.event.action == 'closed'
+    if: github.event.action == 'closed' && github.event.pull_request.merged != true
+    permissions:
+      pull-requests: write
 
     steps:
       - name: Delete preview service
