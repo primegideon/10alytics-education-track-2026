@@ -921,10 +921,18 @@ def _page3() -> list:
 # App layout
 # ---------------------------------------------------------------------------
 
+# meta_tags sets the viewport so mobile browsers do not scale the page
+# down to desktop width, allowing the CSS media queries to take effect.
 app = Dash(
     __name__,
     title="EduWaste & Retention Diagnostic",
     suppress_callback_exceptions=True,
+    meta_tags=[
+        {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1",
+        }
+    ],
 )
 server = app.server  # Expose Flask server for gunicorn
 

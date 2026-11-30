@@ -663,3 +663,140 @@ button.dash-dropdown {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.18) var(--surface-2);
 }
+
+/* ---- Responsive — tablet (max 1024px) --------------------- */
+@media (max-width: 1024px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-row {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding: 24px 24px 48px;
+    }
+}
+
+/* ---- Responsive — mobile (max 640px) ---------------------- */
+@media (max-width: 640px) {
+    /*
+     * Stack the sidebar above the main content area.
+     * The sidebar becomes a compact top-of-page header strip.
+     */
+    .shell {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow-y: visible;
+    }
+
+    /* Collapse brand padding and reduce vertical space */
+    .sidebar-brand {
+        padding: 16px 18px 14px;
+    }
+
+    .sidebar-brand-mark {
+        display: none;
+    }
+
+    .sidebar-brand h1 {
+        font-size: 0.95rem;
+        margin: 0 0 2px;
+    }
+
+    /* Lay nav items out horizontally and allow wrapping */
+    .sidebar-nav {
+        padding: 10px 18px 12px;
+    }
+
+    .sidebar-section-label {
+        display: none;
+    }
+
+    .nav-item {
+        display: inline-flex;
+        width: auto;
+        padding: 7px 14px;
+        font-size: 0.75rem;
+        margin: 0 6px 6px 0;
+    }
+
+    .nav-item .nav-dot {
+        display: none;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* Reduce main-area padding */
+    .main {
+        min-height: 0;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .page-content {
+        padding: 18px 16px 40px;
+    }
+
+    /* Single-column KPI strip */
+    .kpi-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .kpi-value {
+        font-size: 1.55rem;
+    }
+
+    /* Single-column chart grid */
+    .chart-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Allow charts to shrink below their Python-defined height by
+     * overriding the inline SVG/div dimensions Plotly writes.
+     * Plotly's responsive:true will then re-fit to the container. */
+    .js-plotly-plot,
+    .js-plotly-plot .plot-container,
+    .js-plotly-plot .svg-container {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Cap chart card height so tall charts do not overflow */
+    .chart-card .js-plotly-plot .svg-container,
+    .chart-card-full .js-plotly-plot .svg-container {
+        max-height: 340px;
+    }
+
+    /* Reduce chart card padding */
+    .chart-card,
+    .chart-card-full {
+        padding: 16px 14px 12px;
+    }
+
+    /* Control row wraps naturally; shrink min-width */
+    .control-group {
+        min-width: 100%;
+    }
+
+    /* Keep the data table horizontally scrollable */
+    .dash-table-container {
+        overflow-x: auto;
+    }
+}
