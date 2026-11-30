@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.action != 'closed'
     permissions:
+      contents: read
       pull-requests: write
 
     steps:
@@ -34,7 +35,6 @@ jobs:
           RENDER_OWNER_ID: ${{ secrets.RENDER_OWNER_ID }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BRANCH: ${{ github.head_ref }}
-          REPO: ${{ github.event.pull_request.head.repo.clone_url }}
         run: |
           SERVICE_NAME="eduwaste-pr-${PR_NUMBER}"
 
