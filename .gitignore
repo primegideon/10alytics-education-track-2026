@@ -5,10 +5,5 @@
 .DS_Store
 Thumbs.db
 
-# Internal planning and draft documents — not for public repository
-docs/implementation_plan.md
-docs/pitch_outline.md
-
 # Dashboard development screenshots — generated artefacts, not source files
 docs/screenshots/
-docs/screenshot_p*.png
