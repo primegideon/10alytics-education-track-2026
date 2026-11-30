@@ -22,10 +22,6 @@ curricula would have the greatest impact.
 
 ---
 
-
-
----
-
 ## Repository Structure
 
 ```
