@@ -20,6 +20,8 @@ jobs:
     name: Deploy preview to Render
     runs-on: ubuntu-latest
     if: github.event.action != 'closed'
+    permissions:
+      pull-requests: write
 
     steps:
       - name: Checkout
@@ -79,7 +81,7 @@ jobs:
             SERVICE_URL=$(echo "$RESPONSE" | jq -r '.service.serviceDetails.url')
           fi
 
-          echo "url=https://${SERVICE_URL}" >> "$GITHUB_OUTPUT"
+          echo "url=${SERVICE_URL}" >> "$GITHUB_OUTPUT"
 
       - name: Post preview URL as PR comment
         uses: actions/github-script@v7
@@ -126,6 +128,8 @@ jobs:
     name: Delete Render preview service on PR close (unmerged only)
     runs-on: ubuntu-latest
     if: github.event.action == 'closed' && github.event.pull_request.merged != true
+    permissions:
+      pull-requests: write
 
     steps:
       - name: Delete preview service
