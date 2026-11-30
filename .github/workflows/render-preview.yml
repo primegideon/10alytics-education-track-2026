@@ -96,16 +96,24 @@ jobs:
 
       - name: Post preview URL as PR comment
         uses: actions/github-script@v7
+        env:
+          BRANCH: ${{ github.head_ref }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
         with:
           script: |
             const url = '${{ steps.render.outputs.url }}';
             const body = [
-              '### Render Preview',
+              '### 🔍 Render Preview',
               '',
-              `**Preview URL:** ${url}`,
+              '| | |',
+              '| :--- | :--- |',
+              `| **Preview URL** | [${url}](${url}) |`,
+              `| **Branch** | \`${process.env.BRANCH}\` |`,
+              `| **Commit** | \`${process.env.COMMIT_SHA.slice(0, 7)}\` |`,
+              `| **Status** | 🔄 Building — allow 2–3 min for the initial deploy |`,
               '',
-              'The preview service deploys the head commit of this branch. ' +
-              'Allow 2-3 minutes for the initial build to complete.',
+              '> Visit the URL above once the build completes. ' +
+              'This comment updates automatically on every push to this branch.',
             ].join('\n');
 
             const { data: comments } = await github.rest.issues.listComments({
@@ -116,7 +124,7 @@ jobs:
 
             const existing = comments.find(c =>
               c.user.login === 'github-actions[bot]' &&
-              c.body.startsWith('### Render Preview')
+              c.body.includes('Render Preview')
             );
 
             if (existing) {
