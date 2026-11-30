@@ -96,8 +96,8 @@ python src/build_master_dataset.py
 |---|---|---|
 | `out_of_school_total` | male + female | Total out-of-school headcount |
 | `secondary_gender_gap_pp` | male - female secondary enrolment rate | Positive = more males enrolled; negative = more females |
-| `primary_to_secondary_drop_pp` | avg(primary) - avg(secondary) enrolment rate | Retention cliff between primary and secondary school |
-| `est_spend_per_sec_student_usd` | (spend_per_sec_pct_gdppc / 100) * gdp_per_capita_usd | Estimated annual USD spent per secondary student |
+| `primary_to_secondary_drop_pp` | avg(primary NER) - avg(secondary NER) | **Enrolment gap proxy** for retention pressure. Not a measured dropout rate — requires contemporaneous inputs to be reliable. |
+| `est_spend_per_sec_student_usd` | (spend_per_sec_pct_gdppc / 100) * gdp_per_capita_usd | Estimated annual USD spent per secondary student. Computed at the yearly level (same-year inputs); latest year-consistent value surfaced in snapshot. |
 
 ---
 
@@ -124,7 +124,19 @@ link to the same dimension.
   source year in companion `_year` columns. Every Power BI chart should display the data
   source and year range.
 - `est_spend_per_sec_student_usd` is an estimate derived from two separate indicators and
-  should be labelled as such in all visualisations.
+  should be labelled as such in all visualisations. It is computed at the yearly level
+  (both inputs matched to the same year row), so it is not a cross-year mix.
+- `primary_to_secondary_drop_pp` is an **enrolment gap proxy**, not a measured cohort
+  transition rate. For countries where the primary and secondary inputs come from different
+  years (e.g. Kiribati, Zambia), the figure should be treated as indicative only. See
+  `docs/impact_assessment.md` for per-country data quality flags.
+- **Libya's gender gap figure (58.45 pp) is based on 1980 UNESCO data** and should not
+  be cited as a current finding. The chart includes it for completeness but the preferred
+  headline figure is Afghanistan (26.2 pp, 2018).
+- Primary and secondary enrolment rates use **Net Enrolment Rate (NER)**; tertiary
+  enrolment uses **Gross Enrolment Ratio (GER)** because UNESCO does not publish a
+  tertiary NER. The tertiary GER columns are not used in any retention or gender gap
+  calculations in this project.
 - Correlation between spending and LAYS does not imply causation. Country-level factors
   such as governance, conflict, and demographic structure are not controlled for.
 - All findings refer to the **most recent available year per country** unless otherwise stated.

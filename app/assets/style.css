@@ -1,0 +1,503 @@
+/* ============================================================
+   EduWaste and Retention Diagnostic — Dashboard Styles
+   10Alytics Global Hackathon 2026, Track 3: Education (SDG 12)
+   ============================================================ */
+
+/* ---- CSS custom properties -------------------------------- */
+:root {
+    --bg:             #090c12;
+    --sidebar-bg:     #0d1018;
+    --surface:        #111520;
+    --surface-2:      #181d2e;
+    --surface-3:      #1e2438;
+    --border:         rgba(255, 255, 255, 0.07);
+    --border-soft:    rgba(255, 255, 255, 0.04);
+
+    --text:           #dde1ec;
+    --text-muted:     #7c8498;
+    --text-dim:       #4a5168;
+
+    /* Accent palette — each has a full and a translucent variant */
+    --red:            #e05252;
+    --red-dim:        rgba(224, 82,  82,  0.12);
+    --blue:           #4fa8e8;
+    --blue-dim:       rgba(79,  168, 232, 0.12);
+    --amber:          #f0a940;
+    --amber-dim:      rgba(240, 169, 64,  0.12);
+    --green:          #34c97a;
+    --green-dim:      rgba(52,  201, 122, 0.12);
+    --violet:         #a78bfa;
+    --violet-dim:     rgba(167, 139, 250, 0.12);
+
+    --radius-sm:  5px;
+    --radius-md:  9px;
+    --radius-lg:  13px;
+
+    --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 140ms var(--ease-out);
+}
+
+/* ---- Reset & base ----------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Shell ------------------------------------------------- */
+.shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---- Sidebar ----------------------------------------------- */
+.sidebar {
+    width: 228px;
+    min-width: 228px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 26px 22px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Geometric logomark: three vertical bars of ascending height */
+.sidebar-brand-mark {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+    margin-bottom: 14px;
+}
+
+.sidebar-brand-mark::before,
+.sidebar-brand-mark::after,
+.sidebar-brand-mark span {
+    content: '';
+    display: block;
+    width: 5px;
+    border-radius: 2px;
+    background: var(--red);
+}
+
+.sidebar-brand-mark::before {
+    height: 10px;
+    opacity: 0.5;
+}
+
+.sidebar-brand-mark span {
+    height: 16px;
+    opacity: 0.75;
+}
+
+.sidebar-brand-mark::after {
+    height: 22px;
+}
+
+.sidebar-brand h1 {
+    margin: 0 0 5px;
+    font-size: 0.90rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+}
+
+.sidebar-brand p {
+    margin: 0;
+    font-size: 0.70rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.sidebar-nav {
+    padding: 14px 10px;
+    flex: 1;
+}
+
+.sidebar-section-label {
+    font-size: 0.63rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 10px 10px 5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    font-weight: 500;
+    transition: background var(--transition-fast), color var(--transition-fast);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    text-decoration: none;
+    margin-bottom: 2px;
+    user-select: none;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+}
+
+.nav-item.active {
+    background: var(--red-dim);
+    color: var(--red);
+}
+
+.nav-item .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    flex-shrink: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.nav-item.active .nav-dot {
+    opacity: 1;
+}
+
+.sidebar-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    font-size: 0.69rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+
+/* ---- Main content area ------------------------------------ */
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+}
+
+/* ---- Top bar --------------------------------------------- */
+.topbar {
+    height: 50px;
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex-shrink: 0;
+}
+
+.topbar-breadcrumb {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.01em;
+}
+
+.topbar-breadcrumb span {
+    color: var(--text-muted);
+}
+
+.topbar-sep {
+    color: var(--text-dim);
+    font-size: 0.78rem;
+}
+
+.topbar-active {
+    font-size: 0.78rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* ---- Dash tab override — hidden, navigation via sidebar ---- */
+.tab-container .tab-bar {
+    display: none !important;
+}
+
+/* ---- Page content ----------------------------------------- */
+.page-content {
+    padding: 32px 36px 56px;
+    width: 100%;
+    max-width: 1360px;
+}
+
+/* ---- Page heading ----------------------------------------- */
+.page-heading {
+    margin: 0 0 28px;
+}
+
+.page-heading h2 {
+    margin: 0 0 5px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+.page-heading p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    line-height: 1.55;
+}
+
+/* ---- KPI strip -------------------------------------------- */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Per-card accent variants applied via modifier classes */
+.kpi-card--red   { border-top: 2px solid var(--red);    }
+.kpi-card--blue  { border-top: 2px solid var(--blue);   }
+.kpi-card--amber { border-top: 2px solid var(--amber);  }
+.kpi-card--green { border-top: 2px solid var(--green);  }
+
+.kpi-icon {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+}
+
+.kpi-card--red   .kpi-icon { background: var(--red-dim);    }
+.kpi-card--blue  .kpi-icon { background: var(--blue-dim);   }
+.kpi-card--amber .kpi-icon { background: var(--amber-dim);  }
+.kpi-card--green .kpi-icon { background: var(--green-dim);  }
+
+.kpi-value {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 7px;
+}
+
+.kpi-card--red   .kpi-value { color: var(--red);   }
+.kpi-card--blue  .kpi-value { color: var(--blue);  }
+.kpi-card--amber .kpi-value { color: var(--amber); }
+.kpi-card--green .kpi-value { color: var(--green); }
+
+.kpi-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    font-weight: 400;
+}
+
+/* ---- Control row ------------------------------------------ */
+.control-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 210px;
+}
+
+.control-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Dash dropdown — dark theme override */
+.Select-control,
+.Select-menu-outer,
+.Select-option,
+.Select--single > .Select-control .Select-value,
+.Select-placeholder {
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    font-size: 0.83rem !important;
+}
+
+.Select-menu-outer {
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.Select-option.is-focused {
+    background: rgba(255, 255, 255, 0.055) !important;
+}
+
+.Select-option.is-selected {
+    background: var(--red-dim) !important;
+    color: var(--red) !important;
+}
+
+.Select-arrow {
+    border-top-color: var(--text-muted) !important;
+}
+
+.VirtualizedSelectFocusedOption {
+    background: rgba(255, 255, 255, 0.055) !important;
+}
+
+/* ---- Chart layout ----------------------------------------- */
+.chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: start;
+}
+
+/* ---- Chart card ------------------------------------------- */
+.chart-card,
+.chart-card-full {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 22px 22px 14px;
+    overflow: hidden;
+}
+
+.chart-label {
+    font-size: 0.69rem;
+    font-weight: 600;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 5px;
+}
+
+.chart-title {
+    font-size: 1.0rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 5px;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
+.chart-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+    line-height: 1.55;
+    max-width: 620px;
+}
+
+/* ---- Source note ------------------------------------------ */
+.source-note {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    line-height: 1.5;
+}
+
+/* ---- Data quality banner ---------------------------------- */
+.flag-caution {
+    background: var(--amber-dim);
+    border: 1px solid rgba(240, 169, 64, 0.22);
+    border-left: 3px solid var(--amber);
+    border-radius: var(--radius-sm);
+    padding: 11px 15px;
+    font-size: 0.77rem;
+    color: rgba(240, 169, 64, 0.90);
+    line-height: 1.55;
+    margin-bottom: 22px;
+}
+
+/* ---- Divider ---------------------------------------------- */
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+}
+
+/* ---- Data table — dark override --------------------------- */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td,
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner th {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    font-size: 0.80rem !important;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner th {
+    background: var(--surface-2) !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.06em !important;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner tr:hover td {
+    background: var(--surface-2) !important;
+}
+
+.previous-next-container button,
+.last-page-btn,
+.first-page-btn {
+    color: var(--text-muted) !important;
+    background: var(--surface-2) !important;
+    border-color: var(--border) !important;
+}
+
+/* ---- Quadrant legend (scatter annotation labels) ---------- */
+.quadrant-label {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}

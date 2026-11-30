@@ -320,14 +320,9 @@ def build_yearly_panel(country_map, oos, gender, lays, basic, wb):
     Only includes rows where iso3 is a known country (excludes
     aggregates such as OWID_WRL and regional totals).
     """
-    # Collect every (iso3, year) combination across all official sources
-    all_keys = (set(oos) | set(gender) | set(lays) | set(basic)) & {
-        (k[0], k[1]) for k in oos
-        if k[0] in country_map
-    }
-    # Also include keys from wb context for known countries
-    all_keys |= {k for k in wb if k[0] in country_map}
-    # Re-filter to known countries only
+    # Collect every (iso3, year) combination across all official and
+    # context sources, then exclude unknown country codes and aggregates.
+    all_keys = set(oos) | set(gender) | set(lays) | set(basic) | set(wb)
     all_keys = {(iso3, year) for iso3, year in all_keys if iso3 in country_map}
 
     rows = []

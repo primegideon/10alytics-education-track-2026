@@ -45,11 +45,17 @@ region and spending data, merged into a single star-schema model.
 
 ### Slide 4: Finding 1 — The Retention Cliff (Impact — 20%)
 
-**Headline:** In low-income countries, a median 45 out of every 100 primary
-completers do not proceed to secondary school (up to 72.2 pp in Mozambique).
+**Headline:** In low-income countries, a median 43.3 out of every 100 primary
+completers do not proceed to secondary school — reaching 72.2 pp in Mozambique
+(2015, internally consistent data).
 
 - Boxplot by income group (fig_retention_cliff_income.png)
-- Top 10 countries by primary-to-secondary drop-off with region labels
+- Lead example: Mozambique 72.2 pp (both enrolment inputs from 2015; internally consistent)
+- Supporting examples: Malawi 69.3 pp, Burundi 65.3 pp, Angola 64.5 pp — all with
+  contemporaneous data years
+- Kiribati (74.1 pp) and Zambia (70.4 pp) are included in the full table with a
+  [CAUTION] data quality flag; their inputs span non-contemporaneous years and are
+  not cited as headline figures
 - SDG 12 implication: one full set of secondary-level resources wasted
   per non-progressing student
 
@@ -62,19 +68,25 @@ Countries in the high-spend / low-LAYS quadrant are the highest-priority
 targets for resource efficiency reform.
 
 - Scatter chart: LAYS vs. education expenditure (fig_lays_vs_spending.png)
-- Pearson r = 0.105 (latest-available cross-section, n = 166 countries)
-- 35 countries in the high-spend / low-LAYS quadrant (e.g. Rwanda, Mauritania, Mozambique, Botswana, South Africa)
+- Pearson r = 0.121 (latest-available cross-section, n = 167 countries)
+- 34 countries in the high-spend / low-LAYS quadrant (e.g. Rwanda, Mauritania, Mozambique, Botswana, South Africa)
 
 ---
 
 ### Slide 6: Finding 3 — Gender Gap (Impact and Scalability — 20%)
 
 **Headline:** Secondary enrollment gender gaps reach up to 26.2 percentage points
-(Afghanistan: +26.2 pp male-favoring; Lesotho: -17.3 pp female-favoring), structurally
-limiting SDG 12 literacy reach.
+in Afghanistan (2018 data) — with Lesotho showing the sharpest female-favoring
+gap at -17.3 pp — structurally limiting SDG 12 literacy reach.
 
 - Horizontal bar chart (fig_gender_gap_top20.png)
-- Brief note on long-term SDG 12 compounding effect
+- Libya (58.45 pp) is included in the chart for completeness; the underlying
+  enrolment data is sourced from 1980 and is not representative of current
+  conditions. The chart should carry the annotation: "Libya: UNESCO data from
+  1980 — not suitable for policy comparison."
+- Lead figures for verbal citation: Afghanistan 26.2 pp (2018), Chad 13.0 pp
+  (2018), Guinea 13.0 pp (2018)
+- Note on long-term SDG 12 compounding effect of gender-based non-attendance
 
 ---
 

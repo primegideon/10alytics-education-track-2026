@@ -57,27 +57,31 @@ materials.
 **Result:**
 
 Median primary-to-secondary drop-off by income group:
-- Low income: 45.0 pp
-- Lower middle income: 34.9 pp
-- Upper middle income: 15.2 pp
-- High income: 4.1 pp
+- Low income: 43.3 pp
+- Lower middle income: 36.1 pp
+- Upper middle income: 16.5 pp
+- High income: 4.6 pp
 
 Top 10 countries by retention cliff (percentage points):
 
-| Country      | Region                      | Drop-off (pp) |
-|--------------|-----------------------------|---------------|
-| Mozambique   | Sub-Saharan Africa          | 72.2          |
-| Malawi       | Sub-Saharan Africa          | 69.3          |
-| Burundi      | Sub-Saharan Africa          | 65.3          |
-| Angola       | Sub-Saharan Africa          | 64.5          |
-| Sierra Leone | Sub-Saharan Africa          | 62.6          |
-| Rwanda       | Sub-Saharan Africa          | 58.9          |
-| Cambodia     | East Asia & Pacific         | 56.2          |
-| Tanzania     | Sub-Saharan Africa          | 54.8          |
-| Chad         | Sub-Saharan Africa          | 54.3          |
-| Argentina    | Latin America & Caribbean   | 54.0          |
+| Country      | Region                                            | Drop-off (pp) | Data quality          |
+|--------------|---------------------------------------------------|---------------|-----------------------|
+| Kiribati     | East Asia & Pacific                               | 74.1          | [CAUTION] Primary 1989, secondary 2005 — non-contemporaneous inputs |
+| Mozambique   | Sub-Saharan Africa                                | 72.2          | [OK] Both inputs 2015 |
+| Zambia       | Sub-Saharan Africa                                | 70.4          | [CAUTION] Secondary data from 1980 — figure likely overstated |
+| Malawi       | Sub-Saharan Africa                                | 69.3          | [OK] Both inputs 2007–2018 |
+| Burundi      | Sub-Saharan Africa                                | 65.3          | [OK] Both inputs 2018 |
+| Angola       | Sub-Saharan Africa                                | 64.5          | [OK] Both inputs 2010–2011 |
+| Sierra Leone | Sub-Saharan Africa                                | 62.6          | [OK] Both inputs 2015–2018 |
+| Tunisia      | Middle East, North Africa, Afghanistan & Pakistan | 60.0          | [CAUTION] Secondary 1985, primary 2009 — non-contemporaneous inputs |
+| Mexico       | Latin America & Caribbean                         | 59.0          | [CAUTION] Secondary 2017, primary 1998 — non-contemporaneous inputs |
+| Rwanda       | Sub-Saharan Africa                                | 58.9          | [OK] Both inputs 2018 |
 
-9 of the top 10 are in Sub-Saharan Africa. Each country with a cliff above
+**Recommended lead example for presentations:** Mozambique (72.2 pp, 2015 data,
+internally consistent). Kiribati and Zambia figures should be caveated or omitted
+from headline claims.
+
+Six of the top 10 are in Sub-Saharan Africa. Each country with a cliff above
 50 pp is losing more than half its primary cohort before secondary entry.
 
 ---
@@ -100,12 +104,12 @@ delivered.
 
 **Result:**
 
-Pearson correlation (LAYS vs. edu_exp_pct_gdp): r = 0.105 (very weak positive).
+Pearson correlation (LAYS vs. edu_exp_pct_gdp): r = 0.121 (very weak positive).
 This near-zero correlation means that simply spending more of GDP on education
 does not reliably produce higher learning-adjusted years of schooling.
 
-35 countries fall in the high-spending / low-LAYS quadrant (expenditure above
-the cross-section median of 4.25% GDP, LAYS below the median of 8.03 years).
+34 countries fall in the high-spending / low-LAYS quadrant (expenditure above
+the cross-section median of 4.25% GDP, LAYS below the median of 8.01 years).
 The most extreme cases:
 
 | Country         | Region                 | Spending (% GDP) | LAYS  |
@@ -141,6 +145,17 @@ to become sustainability-literate adults capable of adopting and advocating
 responsible consumption behaviours, compounding the SDG 12 deficit over
 the long term.
 
+**Data quality note — Libya:** Libya appears at the top of the gender gap chart
+with a 58.45 pp male-favoring gap. However, the underlying enrolment figures
+for Libya (male: 85.92; female: 27.47) are sourced from **1980** — the most
+recent year UNESCO holds for Libya in the Our World in Data series. This figure
+is 44 years old and does not reflect Libya's current gender parity situation
+(recent UNESCO estimates suggest near-parity or female-favoring enrolment in
+Libya today). Libya is therefore **excluded from policy recommendations** and
+flagged as a data-gap case. The next highest male-favoring gap from recent data
+is **Afghanistan (26.19 pp, 2018)**, which is the lead example used in
+recommendations.
+
 ---
 
 ## Methodology Notes
@@ -152,7 +167,27 @@ the long term.
   indicator. The source year for each value is recorded in the companion
   `_year` column.
 - `est_spend_per_sec_student_usd` is an approximation and should be labelled
-  as such in all visualisations and slides.
+  as such in all visualisations and slides. It is computed at the yearly level
+  (both inputs from the same year) and the latest year-consistent value is
+  surfaced in the snapshot — it is not a mix of different years.
+- `primary_to_secondary_drop_pp` is an **enrolment gap proxy**, not a direct
+  cohort-flow or transition rate. It measures the difference between average
+  primary net enrolment and average secondary net enrolment for the same country
+  at the most recent available year per indicator. Actual cohort transition rates
+  require linked cohort or administrative data not available in this dataset.
+  The metric is a valid and widely used proxy for retention pressure but should
+  not be described as a measured dropout rate.
+- **Kiribati (74.1 pp)** at the top of the retention cliff table derives from
+  primary enrolment data (1989) and secondary enrolment data (2005) — a 16-year
+  gap between the two inputs. This makes the figure unreliable as a contemporaneous
+  measure. **Mozambique (72.2 pp, both inputs from 2015)** is the preferred lead
+  example with internally consistent years.
+- **Zambia (70.4 pp)** similarly uses 1980 secondary enrolment data against 2017
+  primary data. This figure is likely overstated given Zambia's secondary expansion
+  since 1980 and should be treated as indicative only.
+- Primary and secondary enrolment rates use **Net Enrolment Rate (NER)**; tertiary
+  uses **Gross Enrolment Ratio (GER)** because UNESCO does not publish tertiary NER.
+  Tertiary figures are not used in retention or gender gap calculations.
 - Correlation findings do not imply causation. Country-level confounders
   (conflict, governance quality, demographic structure) are not controlled for.
 
