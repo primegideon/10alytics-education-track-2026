@@ -38,6 +38,12 @@ jobs:
         run: |
           SERVICE_NAME="eduwaste-pr-${PR_NUMBER}"
 
+          # Render web services are always reachable at this deterministic URL
+          # once deployed. The API does not populate serviceDetails.url for web
+          # services (that field is only set for static sites), so we derive the
+          # URL from the service name instead of reading it from the API.
+          SERVICE_URL="https://${SERVICE_NAME}.onrender.com"
+
           # Check whether a preview service already exists for this PR.
           # The list endpoint returns an array of {service, cursor} objects.
           EXISTING=$(curl -s \
@@ -52,12 +58,7 @@ jobs:
               -H "Content-Type: application/json" \
               "https://api.render.com/v1/services/${EXISTING}/deploys" \
               -d '{"clearCache":"do_not_clear"}' > /dev/null
-
-            # Fetch the service URL from the single-service endpoint.
-            SERVICE_URL=$(curl -s \
-              -H "Authorization: Bearer ${RENDER_API_KEY}" \
-              "https://api.render.com/v1/services/${EXISTING}" \
-              | jq -r '.service.serviceDetails.url')
+            echo "Triggered redeploy on existing service: ${EXISTING}"
           else
             # Create a new preview service for this PR.
             # Render API v1: build/start commands live directly under
@@ -82,20 +83,13 @@ jobs:
                 }
               }")
 
-            # Extract the new service ID and fetch its URL.
-            # The POST response places the ID at .service.id.
-            # The service URL is not in the create response; retrieve it
-            # via a separate GET to the single-service endpoint.
             NEW_ID=$(echo "$RESPONSE" | jq -r '.service.id // empty')
             if [ -z "$NEW_ID" ]; then
               echo "Service creation failed. API response:"
               echo "$RESPONSE"
               exit 1
             fi
-            SERVICE_URL=$(curl -s \
-              -H "Authorization: Bearer ${RENDER_API_KEY}" \
-              "https://api.render.com/v1/services/${NEW_ID}" \
-              | jq -r '.service.serviceDetails.url')
+            echo "Created new preview service: ${NEW_ID}"
           fi
 
           echo "url=${SERVICE_URL}" >> "$GITHUB_OUTPUT"
