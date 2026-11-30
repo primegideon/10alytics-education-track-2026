@@ -1,8 +1,9 @@
 # .github/workflows/render-preview.yml
 #
 # Deploys a Render preview service for every pull request and posts the
-# preview URL as a PR comment. The preview service is deleted automatically
-# when the pull request is closed or merged.
+# preview URL as a PR comment. The preview service is deleted only when
+# the pull request is closed without merging (abandoned). Merged PRs keep
+# their preview service running.
 #
 # Required repository secrets:
 #   RENDER_API_KEY  — Render API key (Dashboard > Account Settings > API Keys)
@@ -122,9 +123,9 @@ jobs:
             }
 
   teardown-preview:
-    name: Delete Render preview service on PR close
+    name: Delete Render preview service on PR close (unmerged only)
     runs-on: ubuntu-latest
-    if: github.event.action == 'closed'
+    if: github.event.action == 'closed' && github.event.pull_request.merged != true
 
     steps:
       - name: Delete preview service
