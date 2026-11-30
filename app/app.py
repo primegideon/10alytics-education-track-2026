@@ -263,16 +263,20 @@ def build_region_bar(df: pd.DataFrame) -> go.Figure:
         x=data["millions"],
         y=data["region"],
         orientation="h",
-        marker_color=colors,
-        marker_line_width=0,
+        marker=dict(
+            color=colors,
+            line_width=0,
+            cornerradius=5,
+        ),
         text=text_labels,
         textposition="outside",
         textfont=dict(color=TEXT_MUTED, size=11),
+        cliponaxis=False,
         hovertemplate="<b>%{y}</b><br>%{x:.1f}M out of school<extra></extra>",
     ))
     fig.update_layout(**_base_layout(
         height=320,
-        margin=dict(l=14, r=64, t=14, b=40),
+        margin=dict(l=14, r=72, t=14, b=40),
         xaxis=dict(
             title="Children out of school (millions)",
             gridcolor=BORDER,
@@ -281,6 +285,7 @@ def build_region_bar(df: pd.DataFrame) -> go.Figure:
             zeroline=False,
             linecolor="rgba(0,0,0,0)",
             tickcolor="rgba(0,0,0,0)",
+            range=[0, data["millions"].max() * 1.18],
         ),
         yaxis=dict(
             tickfont=dict(color=TEXT_MUTED, size=11),
@@ -290,6 +295,7 @@ def build_region_bar(df: pd.DataFrame) -> go.Figure:
             zeroline=False,
         ),
         showlegend=False,
+        bargap=0.35,
     ))
     return fig
 
@@ -679,7 +685,12 @@ def build_quadrant_table(df: pd.DataFrame) -> dash_table.DataTable:
 # KPI card helper
 # ---------------------------------------------------------------------------
 
-def _kpi_card(value: str, label: str, colour: str = "red") -> html.Div:
+def _kpi_card(
+    value: str,
+    label: str,
+    sublabel: str,
+    colour: str = "red",
+) -> html.Div:
     """Render a single KPI card.
 
     Parameters
@@ -687,15 +698,19 @@ def _kpi_card(value: str, label: str, colour: str = "red") -> html.Div:
     value:
         Formatted metric string displayed prominently.
     label:
-        Short descriptive label shown below the value.
+        Short uppercase metric name shown above the value.
+    sublabel:
+        Descriptive line shown beneath the value.
     colour:
-        CSS modifier suffix applied to the card container.
-        One of ``red``, ``blue``, ``amber``, ``green``.
+        CSS modifier suffix. One of ``red``, ``blue``, ``amber``, ``green``.
     """
     return html.Div([
-        html.Div(className="kpi-icon"),
+        html.Div([
+            html.Span(label, className="kpi-label"),
+            html.Div(className="kpi-icon"),
+        ], className="kpi-top"),
         html.Div(value, className="kpi-value"),
-        html.Div(label, className="kpi-label"),
+        html.Div(sublabel, className="kpi-sublabel"),
     ], className=f"kpi-card kpi-card--{colour}")
 
 
@@ -712,18 +727,30 @@ def _page1() -> list:
         ], className="page-heading"),
 
         html.Div([
-            _kpi_card(_fmt_millions(kpis["total"]),
-                      "children out of school globally",
-                      colour="red"),
-            _kpi_card(_fmt_millions(kpis["focus"]),
-                      "in Sub-Saharan Africa & South Asia",
-                      colour="amber"),
-            _kpi_card(f"{kpis['focus_pct']:.1f}%",
-                      "share of global total in focus regions",
-                      colour="blue"),
-            _kpi_card("180",
-                      "countries with out-of-school data",
-                      colour="green"),
+            _kpi_card(
+                value=_fmt_millions(kpis["total"]),
+                label="Out of school",
+                sublabel="children and youth globally",
+                colour="red",
+            ),
+            _kpi_card(
+                value=_fmt_millions(kpis["focus"]),
+                label="Focus regions",
+                sublabel="Sub-Saharan Africa and South Asia",
+                colour="amber",
+            ),
+            _kpi_card(
+                value=f"{kpis['focus_pct']:.1f}%",
+                label="Concentration",
+                sublabel="of global total in focus regions",
+                colour="blue",
+            ),
+            _kpi_card(
+                value="180",
+                label="Countries",
+                sublabel="with out-of-school data",
+                colour="green",
+            ),
         ], className="kpi-row"),
 
         html.Div([
