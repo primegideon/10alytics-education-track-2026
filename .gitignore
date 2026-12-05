@@ -16,3 +16,6 @@ docs/*.pptx
 # Dashboard development screenshots
 docs/screenshots/
 docs/screenshot_p*.png
+
+# Tooling artifacts
+.playwright-mcp/

@@ -103,14 +103,14 @@ jobs:
           script: |
             const url = '${{ steps.render.outputs.url }}';
             const body = [
-              '### 🔍 Render Preview',
+              '### Render Preview',
               '',
               '| | |',
               '| :--- | :--- |',
               `| **Preview URL** | [${url}](${url}) |`,
               `| **Branch** | \`${process.env.BRANCH}\` |`,
               `| **Commit** | \`${process.env.COMMIT_SHA.slice(0, 7)}\` |`,
-              `| **Status** | 🔄 Building — allow 2–3 min for the initial deploy |`,
+              `| **Status** | Building — allow 2–3 min for the initial deploy |`,
               '',
               '> Visit the URL above once the build completes. ' +
               'This comment updates automatically on every push to this branch.',
